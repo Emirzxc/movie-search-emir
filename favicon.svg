@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff1f2a" />
+      <stop offset="100%" stop-color="#b80710" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b0b0e" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#e50914" stroke-opacity="0.45" stroke-width="2" />
+  <path
+    d="M17 14h28v8H26v6h15v8H26v6h20v8H17V14z"
+    fill="url(#redGrad)"
+  />
+  <polygon points="43,26 53,32 43,38" fill="#ffffff" />
+</svg>

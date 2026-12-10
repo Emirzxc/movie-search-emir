@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMIRFLIX — Фильмы и сериалы онлайн</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=2" />
+  <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Верхняя навигационная панель в стиле Netflix -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <a class="logo" href="#" id="logoHomeBtn">EMIRFLIX</a>
+
+      <nav class="nav-links" aria-label="Главное меню">
+        <button class="nav-link active" data-view="home" type="button">Главная</button>
+        <button class="nav-link" data-view="movies" type="button">Фильмы</button>
+        <button class="nav-link" data-view="series" type="button">Сериалы</button>
+        <button class="nav-link" data-view="top" type="button">Топ рейтинга</button>
+        <button class="nav-link" data-view="watchlist" type="button">
+          Мой список
+          <span class="nav-badge" id="watchlistBadge">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <form class="nav-search" id="searchForm" autocomplete="off">
+        <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Названия, жанры (Batman, Dune, Boys)..."
+          aria-label="Поиск фильмов и сериалов"
+        />
+        <button class="search-clear hidden" id="clearSearchBtn" type="button" aria-label="Очистить">×</button>
+      </form>
+
+      <button class="nav-icon-btn" id="luckyBtn" type="button" title="Случайный выбор на вечер">
+        🎲 <span class="hide-md">Случайный</span>
+      </button>
+
+      <div class="profile-avatar" title="Профиль Emir">E</div>
+    </div>
+  </header>
+
+  <!-- Большой Hero-баннер (Billboard как на Netflix) -->
+  <section class="hero-billboard" id="heroBillboard">
+    <div class="hero-backdrop" id="heroBackdrop"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <div class="hero-series-tag">
+        <span class="n-symbol">E</span>
+        <span id="heroTypeTag">ВЫБОР РЕДАКЦИИ</span>
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">Загрузка каталога...</h1>
+
+      <div class="hero-meta" id="heroMeta">
+        <span class="match-score" id="heroMatch">98% совпадение</span>
+        <span id="heroYear">2024</span>
+        <span class="age-badge">16+</span>
+        <span id="heroGenre">Фантастика • Драма</span>
+      </div>
+
+      <p class="hero-overview" id="heroOverview">
+        Подключаемся к открытому каталогу фильмов и сериалов...
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-play" id="heroMoreBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <span>Подробнее</span>
+        </button>
+
+        <button class="btn-mylist" id="heroListBtn" type="button">
+          <span id="heroListIcon">＋</span>
+          <span id="heroListText">Мой список</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Основной контент -->
+  <main class="main-container">
+    <!-- Панель жанров, истории поиска и сортировки -->
+    <section class="toolbar-strip">
+      <div class="genre-pills" id="genrePills">
+        <button class="genre-pill active" data-genre="all" type="button">Все жанры</button>
+        <button class="genre-pill" data-genre="Action" type="button">Боевик</button>
+        <button class="genre-pill" data-genre="Sci-Fi" type="button">Фантастика</button>
+        <button class="genre-pill" data-genre="Drama" type="button">Драма</button>
+        <button class="genre-pill" data-genre="Crime" type="button">Криминал</button>
+        <button class="genre-pill" data-genre="Thriller" type="button">Триллер</button>
+        <button class="genre-pill" data-genre="Comedy" type="button">Комедия</button>
+        <button class="genre-pill" data-genre="Adventure" type="button">Приключения</button>
+      </div>
+
+      <div class="toolbar-right">
+        <select class="sort-select" id="sortSelect" aria-label="Сортировка">
+          <option value="rating">По рейтингу</option>
+          <option value="year-desc">Сначала новые</option>
+          <option value="year-asc">Сначала старые</option>
+          <option value="title">По названию (A–Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Недавние поиски -->
+    <div class="history-strip hidden" id="historyStrip">
+      <span class="history-title">Недавние запросы:</span>
+      <div class="history-list" id="historyChips"></div>
+      <button class="history-clear-btn" id="clearHistoryBtn" type="button">Очистить</button>
+    </div>
+
+    <!-- Статус / Ошибка -->
+    <div class="status-alert hidden" id="statusBanner" role="status"></div>
+
+    <!-- РЕЖИМ 1: Домашняя витрина с полками Netflix (ТОП-10 + Полки) -->
+    <div id="homeRowsView">
+      <!-- Полка ТОП-10 с большими номерами -->
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title">🔥 ТОП-10 в EMIRFLIX сегодня</h2>
+          <span class="row-hint">Листайте вправо →</span>
+        </div>
+        <div class="top10-track" id="top10Track"></div>
+      </section>
+
+      <!-- Полка Фильмы и блокбастеры -->
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title">🎬 Популярные фильмы</h2>
+          <button class="row-more-btn" data-jump="movies" type="button">Смотреть все →</button>
+        </div>
+        <div class="poster-row" id="moviesRowTrack"></div>
+      </section>
+
+      <!-- Полка Захватывающие сериалы -->
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title">📺 Хитовые сериалы с высоким рейтингом</h2>
+          <button class="row-more-btn" data-jump="series" type="button">Смотреть все →</button>
+        </div>
+        <div class="poster-row" id="seriesRowTrack"></div>
+      </section>
+    </div>
+
+    <!-- РЕЖИМ 2: Полная сетка (Поиск / Фильмы / Сериалы / Мой список) -->
+    <section class="catalog-grid-view hidden" id="gridView">
+      <div class="grid-header">
+        <div>
+          <h2 class="grid-title" id="gridTitle">Каталог</h2>
+          <p class="grid-subtitle" id="gridSubtitle">Все доступные релизы</p>
+        </div>
+
+        <!-- Фильтр статуса для вкладки «Мой список» -->
+        <div class="watchlist-tabs hidden" id="watchlistTabs">
+          <button class="wl-tab active" data-wl="all" type="button">Все</button>
+          <button class="wl-tab" data-wl="towatch" type="button">Буду смотреть</button>
+          <button class="wl-tab" data-wl="watched" type="button">Просмотрено</button>
+        </div>
+      </div>
+
+      <!-- Статистика «Моего списка» -->
+      <div class="watchlist-stats hidden" id="watchlistStats"></div>
+
+      <div class="poster-grid" id="catalogGrid"></div>
+
+      <div class="empty-box hidden" id="emptyState">
+        <span class="empty-icon">🎬</span>
+        <h3 class="empty-heading" id="emptyHeading">Ничего не найдено</h3>
+        <p class="empty-desc" id="emptyDesc">Попробуйте изменить поисковый запрос или выбрать другой жанр.</p>
+      </div>
+
+      <button class="btn-more hidden" id="loadMoreBtn" type="button">Показать ещё</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">EMIRFLIX</div>
+    <p class="footer-note">Открытые JSON API: TVMaze REST API &amp; IMDb Open Search • Работает без API-ключей</p>
+  </footer>
+
+  <!-- Модальное окно деталей в стиле Netflix Preview -->
+  <div class="modal-backdrop hidden" id="modalOverlay">
+    <div class="netflix-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close-btn" id="modalCloseBtn" type="button" aria-label="Закрыть">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

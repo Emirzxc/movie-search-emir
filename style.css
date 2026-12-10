@@ -1,0 +1,1237 @@
+/* =====================================================
+   EMIRFLIX — Стриминговый дизайн в стиле Netflix
+   Цвета: глубокий чёрный (#141414) и фирменный красный (#E50914)
+   ===================================================== */
+:root {
+  --nf-bg: #141414;
+  --nf-bg-deep: #0b0b0b;
+  --nf-surface: #181818;
+  --nf-card: #202020;
+  --nf-card-hover: #2a2a2a;
+  --nf-border: rgba(255, 255, 255, 0.1);
+
+  --nf-red: #e50914;
+  --nf-red-hover: #f40612;
+  --nf-red-soft: rgba(229, 9, 20, 0.18);
+
+  --nf-text: #ffffff;
+  --nf-text-sec: #bcbcbc;
+  --nf-text-muted: #808080;
+
+  --nf-green: #46d369;
+  --nf-gold: #f5c518;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--nf-bg);
+  color: var(--nf-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.45;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* =====================================================
+   1. Верхний Navbar Netflix
+   ===================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  padding: 14px 4%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(20, 20, 20, 0.86) 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 2.1rem;
+  letter-spacing: 0.06em;
+  color: var(--nf-red);
+  text-decoration: none;
+  line-height: 1;
+  text-shadow: 0 4px 18px rgba(229, 9, 20, 0.4);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  background: transparent;
+  border: none;
+  color: var(--nf-text-sec);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--nf-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.active {
+  color: var(--nf-text);
+  font-weight: 700;
+}
+
+.nav-badge {
+  background: var(--nf-red);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  width: 280px;
+  height: 38px;
+  transition: border-color 0.2s ease, width 0.25s ease;
+}
+
+.nav-search:focus-within {
+  border-color: var(--nf-red);
+}
+
+.nav-search-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 11px;
+  color: var(--nf-text-sec);
+  flex-shrink: 0;
+}
+
+.nav-search input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--nf-text);
+  font-size: 0.86rem;
+  padding: 0 30px 0 10px;
+}
+
+.nav-search input::placeholder {
+  color: var(--nf-text-muted);
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--nf-text-sec);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.nav-icon-btn {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  background: var(--nf-red-soft);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-icon-btn:hover {
+  background: var(--nf-red);
+}
+
+.profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--nf-red) 0%, #99060d 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   2. Hero Billboard (большой баннер сверху как в Netflix)
+   ===================================================== */
+.hero-billboard {
+  position: relative;
+  width: 100%;
+  min-height: 470px;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px 4% 44px;
+  overflow: hidden;
+  background-color: #0d0d0d;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 22%;
+  filter: blur(2px) brightness(0.65);
+  transform: scale(1.04);
+  transition: background-image 0.5s ease;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #141414 0%, rgba(20, 20, 20, 0.88) 42%, rgba(20, 20, 20, 0.25) 100%),
+    linear-gradient(180deg, rgba(20, 20, 20, 0.25) 0%, rgba(20, 20, 20, 0.6) 72%, #141414 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-series-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--nf-text-sec);
+  text-transform: uppercase;
+}
+
+.n-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--nf-red);
+  color: #ffffff;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--nf-text-sec);
+}
+
+.match-score {
+  color: var(--nf-green);
+  font-weight: 700;
+}
+
+.age-badge {
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 3px;
+  font-size: 0.76rem;
+}
+
+.hero-overview {
+  font-size: 0.96rem;
+  color: #e2e2e2;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.btn-play {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 6px;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-play:hover {
+  background: rgba(255, 255, 255, 0.82);
+  transform: scale(1.02);
+}
+
+.btn-mylist {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(109, 109, 110, 0.55);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+
+.btn-mylist:hover {
+  background: rgba(109, 109, 110, 0.78);
+}
+
+.btn-mylist.in-list {
+  background: var(--nf-red);
+  border-color: var(--nf-red);
+}
+
+/* =====================================================
+   3. Панель жанров и основной контейнер
+   ===================================================== */
+.main-container {
+  padding: 10px 4% 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.toolbar-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.genre-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.genre-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.genre-pill {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--nf-border);
+  background: var(--nf-surface);
+  color: var(--nf-text-sec);
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.genre-pill:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.genre-pill.active {
+  background: var(--nf-red);
+  border-color: var(--nf-red);
+  color: #ffffff;
+}
+
+.sort-select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--nf-border);
+  background: #000000;
+  color: var(--nf-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.history-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-title {
+  font-size: 0.8rem;
+  color: var(--nf-text-muted);
+}
+
+.history-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.history-chip {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1px solid var(--nf-border);
+  background: var(--nf-card);
+  color: var(--nf-text-sec);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.history-chip:hover {
+  border-color: var(--nf-red);
+  color: #ffffff;
+}
+
+.history-clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--nf-text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.history-clear-btn:hover {
+  color: var(--nf-red);
+}
+
+.status-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--nf-red-soft);
+  border-left: 4px solid var(--nf-red);
+  font-size: 0.88rem;
+}
+
+/* =====================================================
+   4. Горизонтальные полки Netflix + Полка ТОП-10
+   ===================================================== */
+#homeRowsView {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.netflix-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.row-hint {
+  font-size: 0.8rem;
+  color: var(--nf-text-muted);
+}
+
+.row-more-btn {
+  background: transparent;
+  border: none;
+  color: var(--nf-red);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.row-more-btn:hover {
+  text-decoration: underline;
+}
+
+/* ТОП-10 с огромными цифрами как в Netflix */
+.top10-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 8px 4px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nf-red) transparent;
+}
+
+.top10-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-width: 215px;
+  height: 215px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.top10-rank {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 10.5rem;
+  line-height: 0.82;
+  color: #0b0b0b;
+  -webkit-text-stroke: 3px #595959;
+  user-select: none;
+  z-index: 1;
+  margin-right: -22px;
+  transition: -webkit-text-stroke-color 0.2s ease;
+}
+
+.top10-card:hover .top10-rank {
+  -webkit-text-stroke-color: var(--nf-red);
+}
+
+.top10-poster {
+  position: relative;
+  z-index: 2;
+  width: 142px;
+  height: 210px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--nf-card);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+  transition: transform 0.25s ease;
+}
+
+.top10-card:hover .top10-poster {
+  transform: scale(1.05);
+}
+
+.top10-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Обычные горизонтальные полки постеров */
+.poster-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+.poster-row .nf-card {
+  width: 185px;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   5. Карточка фильма / сериала Netflix и Сетка
+   ===================================================== */
+.catalog-grid-view {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.grid-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.grid-subtitle {
+  font-size: 0.85rem;
+  color: var(--nf-text-muted);
+}
+
+.poster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.poster-grid .nf-card {
+  width: calc((100% - 80px) / 6);
+}
+
+.nf-card {
+  background: var(--nf-surface);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.nf-card:hover {
+  transform: scale(1.045);
+  z-index: 5;
+  border-color: var(--nf-red);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+}
+
+.nf-poster-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #1f1f1f;
+  overflow: hidden;
+}
+
+.nf-poster-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nf-n-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--nf-red);
+  color: #ffffff;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.nf-rating-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--nf-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nf-watched-pill {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--nf-green);
+  color: #04240c;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.nf-add-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(20, 20, 20, 0.78);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nf-add-btn:hover,
+.nf-add-btn.saved {
+  background: var(--nf-red);
+  border-color: var(--nf-red);
+}
+
+.nf-card-body {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nf-card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nf-card-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--nf-text-muted);
+}
+
+.nf-card-genre {
+  color: var(--nf-text-sec);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 105px;
+}
+
+/* Постер-заглушка, если у редкого фильма нет обложки */
+.nf-fallback {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background: linear-gradient(155deg, #3b080b 0%, #121212 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.nf-fallback-logo {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  color: var(--nf-red);
+  font-size: 1.4rem;
+  margin-bottom: auto;
+}
+
+.nf-fallback-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* =====================================================
+   6. Мой список (Watchlist)
+   ===================================================== */
+.watchlist-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--nf-surface);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--nf-border);
+}
+
+.wl-tab {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--nf-text-sec);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wl-tab.active {
+  background: var(--nf-red);
+  color: #ffffff;
+}
+
+.watchlist-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1 1 180px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-num {
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.stat-lbl {
+  font-size: 0.8rem;
+  color: var(--nf-text-muted);
+}
+
+.stat-bar {
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #2c2c2c;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background: var(--nf-red);
+}
+
+.empty-box {
+  padding: 56px 20px;
+  border-radius: 12px;
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-icon {
+  font-size: 2.6rem;
+}
+
+.empty-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.empty-desc {
+  font-size: 0.88rem;
+  color: var(--nf-text-muted);
+  max-width: 380px;
+}
+
+.btn-more {
+  align-self: center;
+  height: 44px;
+  padding: 0 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--nf-surface);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-more:hover {
+  background: var(--nf-red);
+  border-color: var(--nf-red);
+}
+
+/* =====================================================
+   7. Модальное окно Netflix Preview
+   ===================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(5px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.netflix-modal {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #181818;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.92);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(24, 24, 24, 0.85);
+  color: #ffffff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.modal-close-btn:hover {
+  background: var(--nf-red);
+}
+
+.modal-hero-banner {
+  position: relative;
+  height: 260px;
+  background-size: cover;
+  background-position: center 25%;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 28px;
+}
+
+.modal-hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 24, 24, 0.2) 0%, #181818 100%);
+}
+
+.modal-hero-title-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.modal-body-grid {
+  padding: 10px 28px 28px;
+  display: flex;
+  gap: 24px;
+}
+
+.modal-poster-thumb {
+  width: 175px;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--nf-border);
+  margin-top: -50px;
+  z-index: 3;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  background: #222;
+}
+
+.modal-poster-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-details-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.modal-plot {
+  font-size: 0.94rem;
+  color: #dcdcdc;
+  line-height: 1.6;
+}
+
+.modal-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.modal-tag {
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #262626;
+  border: 1px solid var(--nf-border);
+  font-size: 0.78rem;
+  color: var(--nf-text-sec);
+}
+
+.modal-extra-info {
+  font-size: 0.85rem;
+  color: var(--nf-text-sec);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-extra-info strong {
+  color: var(--nf-text-muted);
+  font-weight: 600;
+}
+
+.user-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.star-btn.active {
+  color: var(--nf-gold);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.btn-red {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 6px;
+  border: none;
+  background: var(--nf-red);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-dark {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #262626;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-dark.watched {
+  border-color: var(--nf-green);
+  color: var(--nf-green);
+}
+
+/* =====================================================
+   8. Подвал, тост и мобильный адаптив
+   ===================================================== */
+.footer {
+  padding: 28px 4% 38px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--nf-text-muted);
+  font-size: 0.82rem;
+}
+
+.footer-brand {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.5rem;
+  color: var(--nf-red);
+  letter-spacing: 0.06em;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--nf-red);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 80;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1100px) {
+  .poster-grid .nf-card {
+    width: calc((100% - 48px) / 4);
+  }
+}
+
+@media (max-width: 760px) {
+  .hide-md {
+    display: none;
+  }
+
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .nav-right {
+    width: 100%;
+  }
+
+  .nav-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .hero-billboard {
+    min-height: 390px;
+    padding: 32px 16px 30px;
+  }
+
+  .main-container {
+    padding: 12px 16px 36px;
+  }
+
+  .poster-grid .nf-card {
+    width: calc(50% - 8px);
+  }
+
+  .poster-row .nf-card {
+    width: 148px;
+  }
+
+  .modal-body-grid {
+    flex-direction: column;
+    padding: 16px 18px 24px;
+  }
+
+  .modal-poster-thumb {
+    width: 130px;
+    margin-top: -60px;
+  }
+}
